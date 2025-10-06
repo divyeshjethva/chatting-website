@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Group Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e5ddd5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chat-container {
+            width: 90%;
+            max-width: 800px;
+            height: 95vh;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Fixed Header */
+        .chat-header {
+            background-color: #075E54;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .chat-header-left img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .user-info h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .user-info p {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .chat-header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .chat-header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        /* Chat Body */
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: url("https://www.transparenttextures.com/patterns/cubes.png");
+            background-color: #e5ddd5;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-container {
+            margin-bottom: 15px;
+            clear: both; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .message-header img {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .sender-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #075E54;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .sent {
+            background-color: #dcf8c6;
+            align-self: flex-end;
+            border-bottom-right-radius: 0;
+        }
+
+        .received {
+            background-color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 0;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: #888;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        /* Fixed Footer */
+        .chat-footer {
+            background-color: #f0f0f0;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            position: sticky;
+            bottom: 0;
+            z-index: 100;
+            border-top: 1px solid #ddd;
+        }
+
+        .chat-footer input {
+            flex: 1;
+            border: none;
+            border-radius: 20px;
+            padding: 12px 20px;
+            margin: 0 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .chat-footer button {
+            border: none;
+            background-color: #25D366;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .chat-footer button:hover {
+            background-color: #128C7E;
+        }
+
+        .chat-footer button i {
+            font-size: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .chat-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Fixed Header -->
+        <div class="chat-header">
+            <div class="chat-header-left">
+                <img src="https://i.pravatar.cc/40?img=1" alt="Group">
+                <div class="user-info">
+                    <h3>Developer Group</h3>
+                    <p>
+                      {% for k in s %}
+                      {{k.name}} ,
+                      {% endfor %}
+                    </p>
+                </div>
+            </div>
+            <div class="chat-header-icons">
+                <img src="{{user.profile.url}}" height="50" width="50" style="border-radius: 50%;" alt="Rahul">
+                <span>{{user.name}}</span>
+                <!-- <i class="fas fa-search"></i> -->
+                <a href="{% url "logout" %}" style="color: #dcf8c6;">logout</a> 
+            </div>
+        </div>
+
+        <!-- Chat Body -->
+        <div class="chat-body" id="chatBody">
+            <!-- System message -->
+            <div class="message-container">
+                <div class="message received" style="align-self: center; background-color: rgba(0,0,0,0.05); max-width: 80%; text-align: center;">
+                    You created group "Developer Group"
+                    <div class="message-time">10:15 AM</div>
+                </div>
+            </div>
+            {% for i in m %}
+              <!-- Rahul's message -->
+              {% if i.user.email == user.email %}
+                  <div class="message-container">
+                    <div class="message sent">
+                        {{i.msg}}
+                        <div class="message-time">{{i.created_at}}</div>
+                    </div>
+                  </div>
+              {% else %}
+              <div class="message-container">
+                <div class="message-header">
+                  <img src="{{i.user.profile.url}}" alt="Rahul">
+                  <span class="sender-name">{{i.user.name}}</span>
+                </div>
+                <div class="message received">
+                  {{i.msg}}
+                  <div class="message-time">{{i.created_at}}</div>
+                </div>
+              </div>
+              {% endif %}
+            {% endfor %}
+            <!-- Your message -->
+            <!-- <div class="message-container">
+                <div class="message sent">
+                    That's great Priya! I'll set up the API endpoints today.
+                    <div class="message-time">10:25 AM</div>
+                </div>
+            </div> -->
+
+        </div>
+
+        <!-- Fixed Footer -->
+         <form class="chat-footer" method="post" action="{% url 'private' %}">
+          {% csrf_token %}
+
+            <!-- <i class="far fa-smile" style="font-size: 24px; color: #54656f; cursor: pointer;"></i>
+            <i class="fas fa-paperclip" style="font-size: 24px; color: #54656f; margin-left: 15px; cursor: pointer;"></i> -->
+            
+            <input type="text" name="msg" placeholder="Type a message" required>
+            
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+        
+    </div>
+
+    <script>
+      function scrollToBottom() {
+          var chatBody = document.getElementById("chatBody");
+          chatBody.scrollTop = chatBody.scrollHeight;
+      }
+
+      window.onload = scrollToBottom;
+      document.querySelector(".chat-footer").addEventListener("submit", function() {
+          setTimeout(scrollToBottom, 100);
+      });
+    </script>
+
+</body>
+</html>
